@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  YBOOST — Design system
+ *  Direction : "Orchard / Harvest". Papier crème chaud, accent persimmon
+ *  (coral chaud), encre espresso, vert olive. Inspiré du visuel fourni
+ *  (blobs organiques, gros titres serif bicolores) mais ré-orchestré
+ *  pour un site de recettes : appétissant, éditorial, organique.
+ * ------------------------------------------------------------------ */
+
+@theme {
+  /* Palette */
+  --color-paper: #fbf5ec;
+  --color-paper-deep: #f3e9d9;
+  --color-ink: #241a13;
+  --color-ink-soft: #4b3f36;
+  --color-muted: #8c7d6e;
+  --color-coral: #f4543c;
+  --color-coral-deep: #d83f2a;
+  --color-blush: #fbdacf;
+  --color-olive: #3a4a2e;
+  --color-olive-soft: #6c7a55;
+  --color-cream-card: #fffdf8;
+
+  /* Typographie (chargée via next/font, exposée en variables CSS) */
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-body: var(--font-instrument), "Helvetica Neue", sans-serif;
+
+  /* Rayons & ombres signature */
+  --radius-blob: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  --shadow-soft: 0 18px 50px -22px rgba(72, 42, 22, 0.35);
+  --shadow-card: 0 12px 40px -18px rgba(72, 42, 22, 0.28);
+
+  /* Animations */
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(6deg); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blobspin {
+  0% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  50% { border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%; }
+  100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+}
+
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  /* Grain subtil + halos de couleur pour donner de la matière au papier. */
+  background-image:
+    radial-gradient(60rem 60rem at 110% -10%, rgba(244, 84, 60, 0.10), transparent 55%),
+    radial-gradient(48rem 48rem at -10% 30%, rgba(58, 74, 46, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Titre serif "display" : graisse forte, optical sizing chaud. */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Soulignement organique tracé à la main (sous les liens de nav actifs). */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Forme blob organique réutilisable. */
+.blob {
+  border-radius: var(--radius-blob);
+  animation: blobspin 16s ease-in-out infinite;
+}
+
+/* Pilule bouton principal (style image : capsule pleine coral). */
+.btn-primary {
+  background: var(--color-coral);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 14px 30px -12px rgba(216, 63, 42, 0.7);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--color-coral-deep);
+  box-shadow: 0 20px 38px -12px rgba(216, 63, 42, 0.75);
+}
+.btn-ghost {
+  border: 1.5px solid var(--color-coral);
+  color: var(--color-coral-deep);
+  border-radius: 999px;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.btn-ghost:hover {
+  background: var(--color-coral);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Carte recette : papier crème, ombre douce, léger lift au survol. */
+.recipe-card {
+  background: var(--color-cream-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Réduction de mouvement : respect des préférences système. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar discrète assortie au thème. */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c4ab;
+  border-radius: 999px;
+  border: 3px solid var(--color-paper-deep);
+}

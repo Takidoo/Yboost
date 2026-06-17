@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+  role Role @default(USER)
+
+  Recipe Recipe[]
+  Like Like[]
+  Comment Comment[]
+}
+
+model Recipe {
+  id String @id @default(uuid())
+  name String
+  dietId Int
+  description String?
+  ingredients String[]
+  steps String[]
+  image String? @default("https://img.com/img.png")
+  createdAt DateTime @default(now())
+  UserId String
+
+  User User @relation(fields: [UserId], references: [id])
+  diet Diet @relation(fields: [dietId], references: [id])
+  likes Like[]
+  comments Comment[]
+}
+
+model Diet {
+  id Int @id @default(autoincrement())
+  name String
+  Recipe Recipe[]
+}
+
+model Like {
+  id Int @id @default(autoincrement())
+  userId String
+  recipeId String
+  likedAt DateTime @default(now())
+
+  User User @relation(fields: [userId], references: [id])
+  Recipe Recipe @relation(fields: [recipeId], references: [id])
+  @@unique([userId, recipeId])
+}
+
+model Comment {
+  id Int @id @default(autoincrement())
+  userId String
+  recipeId String
+  content String
+  postedAt DateTime @default(now())
+
+  User User @relation(fields: [userId], references: [id])
+  Recipe Recipe @relation(fields: [recipeId], references: [id])
+}
